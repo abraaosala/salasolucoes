@@ -1,70 +1,24 @@
 export default function Emails() {
   return (
     <section id="emails" className="max-w-[1160px] mx-auto px-5 mt-8">
-      <div className="relative">
-        <div className="hidden lg:block script absolute -top-2 right-2 text-[#044ac8] text-[22px] leading-none text-right -rotate-6 select-none">
-          Mais profissionalismo
-          <br />
-          para o seu negócio!
-          <div className="h-[3px] bg-[#044ac8] rounded-full mt-1 w-[160px] ml-auto" />
+      <div className="text-center mb-10">
+        <div className="inline-flex items-center gap-2 bg-white border border-[#d6e2ff] rounded-full pl-1 pr-3 py-1 shadow-sm text-xs font-semibold mx-auto">
+          <span className="bg-[#0b2d7a] text-white text-[10px] px-2.5 py-1 rounded-full font-extrabold tracking-widest">
+            E-MAIL CORPORATIVO
+          </span>
         </div>
-        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-6 items-center">
-          <div>
-            <h2 className="text-[30px] sm:text-[34px] lg:text-[40px] font-extrabold leading-[0.95] tracking-[-0.02em] text-[#0b2d7a]">
-              Deixe de usar
-              <br />
-              e-mails comerciais
-              <br />
-              <span className="text-[#044ac8] relative inline-block">
-                genéricos!
-                <span className="absolute left-0 right-0 -bottom-1.5 h-[8px] bg-gradient-to-r from-[#0a7bff] to-[#4da0ff] rounded-full -skew-x-6" />
-              </span>
-            </h2>
-            <p className="mt-5 text-[15px] leading-relaxed text-[#4a5a7a]">
-              Transmita a seriedade e a segurança
-              <br className="hidden sm:block" />
-              que o mercado exige com o seu próprio
-              <br className="hidden sm:block" />
-              domínio{' '}
-              <span className="inline-flex items-center bg-[#044ac8] text-white text-xs font-extrabold px-3 py-1 rounded-full ml-1">
-                @suaempresa.
-              </span>
-            </p>
-          </div>
-          <div className="relative">
-            <div
-              className="relative rounded-[20px] overflow-hidden border border-[#e6ecfa] shadow-[0_20px_50px_rgba(0,30,80,0.18)] h-[280px] lg:h-[300px] bg-cover bg-center"
-              style={{
-                backgroundImage:
-                  "url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=80')",
-              }}
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-white/30 via-transparent to-transparent" />
-              <div className="absolute right-3 top-4 grid gap-2">
-                {[
-                  'contato@suaempresa.co.ao',
-                  'comercial@suaempresa.com',
-                  'suporte@suaempresa.co.ao',
-                ].map((m) => (
-                  <div
-                    key={m}
-                    className="bg-white rounded-xl shadow-[0_8px_20px_rgba(0,0,0,0.18)] border border-[#e6ecfa] px-3 py-2 flex items-center gap-2 text-[11px] font-medium text-[#0b2d7a]"
-                  >
-                    <span className="w-6 h-6 rounded-full bg-[#eef4ff] grid place-items-center text-[#044ac8] text-[11px]">
-                      ✉
-                    </span>{' '}
-                    {m}{' '}
-                    <span className="w-4 h-4 rounded-full bg-[#0a7bff] text-white grid place-items-center text-[9px] ml-1">
-                      ✓
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+        <h2 className="mt-4 text-[28px] sm:text-[34px] lg:text-[40px] font-extrabold leading-[0.95] tracking-[-0.02em] text-[#0b2d7a]">
+          Deixe de usar e-mails genéricos!
+        </h2>
+        <p className="mt-4 text-[15px] leading-relaxed text-[#4a5a7a] max-w-[600px] mx-auto">
+          Transmita a seriedade e a segurança que o mercado exige com o seu próprio domínio
+          <span className="inline-flex items-center bg-[#044ac8] text-white text-xs font-extrabold px-3 py-1 rounded-full ml-1">
+            @suaempresa.co.ao
+          </span>
+        </p>
       </div>
-      <div className="mt-6 grid md:grid-cols-3 bg-white border border-[#e6ecfa] rounded-2xl overflow-hidden divide-y md:divide-y-0 md:divide-x divide-[#e6ecfa]">
+
+      <div className="grid md:grid-cols-3 gap-4 mb-8">
         {[
           {
             ic: '✉',
@@ -82,18 +36,22 @@ export default function Emails() {
             d: 'No computador, telemóvel e em qualquer lugar. Sempre conectado.',
           },
         ].map((f) => (
-          <div key={f.t} className="p-5 flex gap-3.5">
-            <span className="w-11 h-11 rounded-full bg-[#eef4ff] border border-[#d6e2ff] text-[#044ac8] grid place-items-center text-lg shrink-0">
+          <div
+            key={f.t}
+            className="bg-white border border-[#e6ecfa] rounded-2xl p-5 hover:shadow-[0_12px_30px_rgba(6,30,90,0.1)] hover:border-[#044ac8]/30 transition-all duration-300"
+          >
+            <span className="w-11 h-11 rounded-full bg-[#eef4ff] border border-[#d6e2ff] text-[#044ac8] grid place-items-center text-lg shrink-0 mb-3">
               {f.ic}
             </span>
-            <div>
-              <div className="text-[13px] font-extrabold text-[#0b2d7a] leading-tight">{f.t}</div>
-              <div className="text-xs text-[#4a5a7a] mt-1.5 leading-relaxed">{f.d}</div>
+            <div className="text-[13px] font-extrabold text-[#0b2d7a] leading-tight mb-1.5">
+              {f.t}
             </div>
+            <div className="text-xs text-[#4a5a7a] leading-relaxed">{f.d}</div>
           </div>
         ))}
       </div>
-      <div className="mt-4 relative bg-gradient-to-br from-[#001a5a] via-[#002b8f] to-[#0050d0] rounded-[20px] overflow-hidden">
+
+      <div className="relative bg-gradient-to-br from-[#001a5a] via-[#002b8f] to-[#0050d0] rounded-[20px] overflow-hidden">
         <div
           className="absolute top-0 left-0 right-0 h-10 bg-white"
           style={{ clipPath: 'ellipse(55% 100% at 50% 0%)' }}
@@ -231,6 +189,7 @@ export default function Emails() {
           ))}
         </div>
       </div>
+
       <div className="mt-4 bg-gradient-to-r from-[#001342] via-[#0030a0] to-[#0070ff] rounded-full flex flex-col lg:flex-row items-center justify-between gap-4 px-6 py-4 text-white">
         <div className="flex items-center gap-3">
           <span className="w-10 h-10 rounded-full bg-white/15 border border-white/20 grid place-items-center -rotate-12">
@@ -248,6 +207,7 @@ export default function Emails() {
           <span className="flex gap-2 items-center">✉ geral@salasolucoes.com</span>
         </div>
       </div>
+
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-[#0b2d7a] border-t border-[#e6ecfa] pt-3">
         <span className="flex items-center gap-2">
           <span className="w-6 h-6 rounded-full bg-[#eef4ff] grid place-items-center text-[#044ac8]">
