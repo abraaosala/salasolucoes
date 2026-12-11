@@ -63,10 +63,11 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
   const links = [
-    { href: '#beneficios', label: 'Benefícios' },
+    { href: '#beneficios', label: 'O que fazemos' },
+    { href: '#servicos-complementares', label: 'Serviços' },
     { href: '#planos', label: 'Planos' },
-    { href: '#emails', label: 'E-mails' },
-    { href: '#processo', label: 'Processo' },
+    { href: '#emails', label: 'E-mail corporativo' },
+    { href: '#processo', label: 'Como funciona' },
     { href: '#faq', label: 'FAQ' },
   ]
   return (
@@ -83,7 +84,7 @@ export default function Navbar() {
           <a href="#" className="flex items-center shrink-0">
             <img
               src="/logo.png"
-              alt="Sala Soluções — Ideias em Soluções Digitais"
+              alt="Sala Dev Soluções"
               className="h-[40px] lg:h-[46px] w-auto object-contain origin-left"
             />
           </a>
