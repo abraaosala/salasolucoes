@@ -4,6 +4,7 @@ import Benefits from './components/Benefits.jsx'
 import Process from './components/Process.jsx'
 import Plans from './components/Plans.jsx'
 import Emails from './components/Emails.jsx'
+import ComplementaryServices from './components/ComplementaryServices.jsx'
 import Testimonials from './components/Testimonials.jsx'
 import Faq from './components/Faq.jsx'
 import Cta from './components/Cta.jsx'
@@ -19,6 +20,7 @@ export default function App() {
       <Process />
       <Plans />
       <Emails />
+      <ComplementaryServices />
       <Testimonials />
       <Faq />
       <Cta />
