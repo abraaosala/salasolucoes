@@ -12,12 +12,12 @@ export default function Footer() {
           <div>
             <img
               src="/logo.png"
-              alt="Sala Soluções"
+              alt="Sala Dev Soluções"
               className="h-9 w-auto object-contain brightness-0 invert"
             />
             <p className="mt-3 text-sm leading-relaxed text-[#b9c7e8]">
-              Ideias em soluções digitais que transformam visitantes em clientes. Sites rápidos,
-              e-mails profissionais e suporte que não abandona.
+              Tecnologia simples, explicada para todos. Ajudamos empresas a trabalhar melhor, vender
+              mais e comunicar com clientes usando computador, internet e telemóvel.
             </p>
             <div className="mt-4 flex items-center gap-2">
               <a
@@ -47,27 +47,27 @@ export default function Footer() {
             <ul className="mt-3 grid gap-2 text-sm">
               <li>
                 <a href="#beneficios" className="text-[#b9c7e8] hover:text-white transition">
-                  Benefícios
-                </a>
-              </li>
-              <li>
-                <a href="#planos" className="text-[#b9c7e8] hover:text-white transition">
-                  Planos
-                </a>
-              </li>
-              <li>
-                <a href="#emails" className="text-[#b9c7e8] hover:text-white transition">
-                  E-mails profissionais
+                  O que fazemos
                 </a>
               </li>
               <li>
                 <a href="#processo" className="text-[#b9c7e8] hover:text-white transition">
-                  Processo
+                  Como funciona
+                </a>
+              </li>
+              <li>
+                <a href="#planos" className="text-[#b9c7e8] hover:text-white transition">
+                  Planos de website
+                </a>
+              </li>
+              <li>
+                <a href="#emails" className="text-[#b9c7e8] hover:text-white transition">
+                  E-mail corporativo
                 </a>
               </li>
               <li>
                 <a href="#faq" className="text-[#b9c7e8] hover:text-white transition">
-                  FAQ
+                  Perguntas frequentes
                 </a>
               </li>
             </ul>
@@ -109,7 +109,7 @@ export default function Footer() {
             <div className="text-xs font-extrabold tracking-[0.14em] text-[#044ac8]">
               NEWSLETTER
             </div>
-            <div className="mt-1 text-sm font-bold leading-tight">Receba dicas de performance</div>
+            <div className="mt-1 text-sm font-bold leading-tight">Receba dicas de tecnologia</div>
             <div className="text-xs text-[#4a5a7a] mt-1">1 e-mail por mês. Sem spam.</div>
             <form
               onSubmit={(e) => {
@@ -172,7 +172,9 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-5 flex flex-col md:flex-row items-center justify-between gap-2 text-[11px] text-white/55 border-t border-white/10 pt-4">
-          <span>© 2026 Sala Soluções — Ideias em Soluções Digitais · Luanda, Angola</span>
+          <span>
+            © 2026 Sala Dev Soluções - Comércio e Serviços, LDA · NIF 5003892450 · Luanda, Angola
+          </span>
           <span className="flex gap-4">
             <a href="#" className="hover:text-white transition">
               Privacidade
