@@ -7,131 +7,179 @@ function Badge({ children, dark }) {
     </span>
   )
 }
-export default function Plans() {
+
+function PlanFeature({ icon, title, description, items }) {
   return (
-    <section id="planos" className="max-w-[1160px] mx-auto px-5 mt-6 grid lg:grid-cols-2 gap-4">
-      <div className="relative bg-[#e6efff] border border-[#d6e2ff] rounded-2xl p-6 overflow-hidden hover:shadow-[0_16px_40px_rgba(4,74,200,0.12)] transition-shadow">
-        <Badge>PLANO 01</Badge>
-        <h3 className="mt-3 text-[22px] font-extrabold text-[#044ac8]">Essencial One-Page</h3>
-        <p className="text-[13px] text-[#4a5a7a] mt-1 leading-relaxed">
-          A vitrine ideal para profissionais
-          <br />e prestadores de serviços.
-        </p>
-        <ul className="mt-4 grid gap-2">
-          {[
-            'Design moderno e responsivo',
-            'Apresentação do seu negócio/serviço',
-            'Formulário de contacto / WhatsApp',
-            'Domínio + Hospedagem (1 ano)',
-            'E-mail profissional (1 conta)',
-          ].map((i) => (
-            <li key={i} className="flex gap-2 items-center text-[13px] text-[#0b2d7a]">
-              <span className="w-5 h-5 rounded-full bg-[#044ac8] text-white grid place-items-center text-[10px] font-bold shrink-0">
-                ✓
-              </span>{' '}
-              {i}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-4 inline-flex items-center gap-2.5 bg-white/80 border border-[#d6e2ff] rounded-xl px-3 py-2.5">
-          <span className="w-8 h-8 rounded-lg bg-[#044ac8] text-white grid place-items-center">
-            🚀
-          </span>
-          <div className="leading-tight">
-            <b className="text-xs text-[#0b2d7a]">Simples, profissional</b>
-            <div className="text-xs text-[#4a5a7a]">e com resultados.</div>
-          </div>
-        </div>
-        <a
-          href="#contacto"
-          className="mt-4 inline-flex bg-[#0b2d7a] text-white text-sm font-bold px-6 py-3 rounded-full hover:bg-[#0a245f] transition"
-        >
-          Escolher Essencial →
-        </a>
-        <div className="hidden xl:block absolute right-3 bottom-3 w-[92px] bg-[#111] rounded-[16px] p-1 border border-[#333] shadow-xl rotate-[2deg]">
-          <div className="bg-white rounded-[12px] overflow-hidden">
-            <div className="h-4 bg-[#f7f9ff] flex items-center justify-between px-1.5 text-[7px] border-b border-[#e6ecfa]">
-              <b>⧉</b> ☰
-            </div>
-            <div className="bg-gradient-to-br from-[#001a4d] to-[#0c3a9a] text-white p-2">
-              <div className="text-[7px] font-bold leading-tight">
-                Seu serviço
-                <br />
-                em destaque.
-              </div>
-              <span className="mt-1 inline-block bg-[#0a7bff] text-white text-[6px] px-1.5 py-0.5 rounded-full font-bold">
-                Fale connosco
-              </span>
-            </div>
-            <div className="h-8 bg-[url('https://i.pravatar.cc/100?img=15')] bg-cover bg-center" />
-          </div>
+    <div className="bg-white/80 backdrop-blur-sm rounded-xl p-4 border border-[#e8eef7]">
+      <div className="flex items-start gap-3 mb-3">
+        <span className="w-8 h-8 rounded-lg bg-[#f3f7ff] grid place-items-center text-[#044ac8] shrink-0">
+          {icon}
+        </span>
+        <div>
+          <div className="text-[12px] font-bold text-[#0b2d7a]">{title}</div>
+          {description && <div className="text-[10px] text-[#5a6a8a] mt-0.5">{description}</div>}
         </div>
       </div>
-      <div className="relative bg-gradient-to-br from-[#001342] via-[#0a2460] to-[#0e368a] border border-[#12307a] rounded-2xl p-6 text-white overflow-hidden hover:shadow-[0_16px_40px_rgba(0,19,66,0.35)] transition-shadow">
-        <div className="absolute top-4 right-4 text-[10px] font-bold tracking-widest bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">
-          ★ MAIS PEDIDO
-        </div>
-        <Badge dark>PLANO 02</Badge>
-        <h3 className="mt-3 text-[22px] font-extrabold">
-          Ecossistema <span className="text-[#3ea0ff]">Pro</span>
-        </h3>
-        <p className="text-[13px] text-[#b9c7e8] mt-1 leading-relaxed">
-          Estrutura completa multipáginas
-          <br />
-          para empresas em expansão.
-        </p>
-        <ul className="mt-4 grid gap-2">
-          {[
-            'Até 5 páginas (Home, Sobre, Serviços, Portfólio, Contacto)',
-            'Design personalizado e responsivo',
-            'Integração com WhatsApp e redes sociais',
-            'Domínio + Hospedagem (1 ano)',
-            'E-mails corporativos (até 10 contas)',
-            'Suporte técnico contínuo',
-          ].map((i) => (
-            <li key={i} className="flex gap-2 items-center text-[13px] text-[#dbe6ff]">
-              <span className="w-5 h-5 rounded-full bg-[#3ea0ff] text-[#001342] grid place-items-center text-[10px] font-bold shrink-0">
-                ✓
-              </span>{' '}
-              {i}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-4 inline-flex items-center gap-2.5 bg-white/10 border border-white/15 rounded-xl px-3 py-2.5 backdrop-blur">
-          <span className="w-8 h-8 rounded-lg bg-white/15 border border-white/15 grid place-items-center text-sm">
-            ▅
+      <ul className="space-y-2 text-[11px] text-[#4a5a7a]">
+        {items.map((item, i) => (
+          <li key={i} className="flex gap-2 items-start">
+            <span className="w-4 h-4 mt-0.5 shrink-0 text-[#044ac8] text-[10px]">•</span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export default function Plans() {
+  return (
+    <section id="planos" className="max-w-[1160px] mx-auto px-5 mt-6">
+      <div className="text-center mb-10">
+        <div className="inline-flex items-center gap-2 bg-white border border-[#d6e2ff] rounded-full pl-1 pr-3 py-1 shadow-sm text-xs font-semibold">
+          <span className="bg-[#0b2d7a] text-white text-[10px] px-2.5 py-1 rounded-full font-extrabold tracking-widest">
+            PLANOS
           </span>
-          <div className="leading-tight">
-            <b className="text-xs">Mais páginas. Mais alcance.</b>
-            <div className="text-xs text-[#b9c7e8]">Mais oportunidades.</div>
-          </div>
         </div>
-        <a
-          href="#contacto"
-          className="mt-4 inline-flex bg-[#3ea0ff] hover:bg-[#2a90f0] text-[#001342] text-sm font-extrabold px-6 py-3 rounded-full transition"
-        >
-          Escolher Pro →
-        </a>
-        <div className="hidden xl:block absolute right-3 bottom-[72px] w-[46%] opacity-95">
-          <div className="bg-[#0c1b3a] rounded-lg p-1.5 pb-0 border border-[#1a3a6a] shadow-xl">
-            <div className="bg-white rounded-md rounded-b-none overflow-hidden">
-              <div className="h-5 bg-[#f7f9ff] flex items-center justify-between px-2 text-[7px] border-b border-[#e6ecfa]">
-                <b>⧉ SALA</b>
-                <span className="bg-[#044ac8] text-white px-2 py-0.5 rounded-full">Orçamento</span>
-              </div>
-              <div className="bg-gradient-to-br from-[#001a4d] to-[#0c3a6a] text-white p-2 flex justify-between items-center gap-2">
-                <b className="text-[7px] leading-tight">
-                  Grandes projetos
-                  <br />
-                  começam com
-                  <br />
-                  boas ideias.
-                </b>
-                <div className="w-9 h-7 rounded bg-gradient-to-b from-[#3ea0ff] to-[#001342] shrink-0" />
-              </div>
-            </div>
-            <div className="h-1.5 -mx-1.5 bg-gradient-to-b from-[#cdd5e6] to-[#98a6be] rounded-b-md" />
+        <h2 className="mt-4 text-[28px] sm:text-[34px] lg:text-[40px] font-extrabold leading-[0.98] tracking-[-0.02em] text-[#0b2d7a]">
+          Duas soluções para cada fase do seu negócio
+        </h2>
+        <p className="mt-3 text-[14px] text-[#4a5a7a] max-w-[600px] mx-auto">
+          Escolha o plano que acompanha o seu crescimento. Pode começar simples e evoluir depois.
+        </p>
+      </div>
+      <div className="grid lg:grid-cols-2 gap-6">
+        {/* PLANO 01 - Essencial One-Page */}
+        <div className="relative bg-white border border-[#e6ecfa] rounded-2xl p-6 lg:p-7 overflow-hidden hover:shadow-[0_20px_50px_rgba(6,30,90,0.15)] transition-all duration-300">
+          <Badge>PLANO 01</Badge>
+          <h3 className="mt-3 text-[24px] font-extrabold text-[#044ac8]">Essencial One-Page</h3>
+          <p className="text-[13px] text-[#4a5a7a] mt-1 leading-relaxed">
+            Um site de uma só página onde o cliente encontra tudo sobre o seu serviço. Ideal para
+            profissionais e prestadores de serviços.
+          </p>
+          <div className="mt-5 space-y-4">
+            <PlanFeature
+              icon="🎨"
+              title="Design moderno e responsivo"
+              items={[
+                'Adapta-se ao telemóvel, tablet e computador',
+                'Visual profissional que transmite confiança',
+              ]}
+            />
+            <PlanFeature
+              icon="📄"
+              title="Apresentação do seu negócio/serviço"
+              items={[
+                'Secções: Sobre, Serviços, Contacto, WhatsApp',
+                'Conteúdo optimizado para conversão',
+              ]}
+            />
+            <PlanFeature
+              icon="📱"
+              title="Formulário de contacto / WhatsApp"
+              items={[
+                'Botão flutuante WhatsApp sempre visível',
+                'Formulário simples para captar leads',
+              ]}
+            />
+            <PlanFeature
+              icon="🌐"
+              title="Domínio + Hospedagem (1 ano)"
+              items={['Domínio .co.ao ou .com incluído', 'Hospedagem de alta velocidade + SSL']}
+            />
+            <PlanFeature
+              icon="✉"
+              title="E-mail profissional (1 conta)"
+              items={['nome@suaempresa.co.ao', 'Acesso via Gmail, Outlook, Webmail, telemóvel']}
+            />
           </div>
+          <div className="mt-6 inline-flex items-center gap-2.5 bg-[#f3f7ff] border border-[#d6e2ff] rounded-xl px-3 py-2.5">
+            <span className="w-8 h-8 rounded-lg bg-[#044ac8] text-white grid place-items-center">
+              🚀
+            </span>
+            <div className="leading-tight">
+              <b className="text-xs text-[#0b2d7a]">Simples, profissional</b>
+              <div className="text-xs text-[#4a5a7a]">e com resultados.</div>
+            </div>
+          </div>
+          <a
+            href="#contacto"
+            className="mt-4 w-full lg:w-auto inline-flex bg-[#0b2d7a] text-white text-sm font-bold px-6 py-3 rounded-full hover:bg-[#0a245f] transition justify-center"
+          >
+            Escolher Essencial →
+          </a>
+        </div>
+
+        {/* PLANO 02 - Ecossistema Pro */}
+        <div className="relative bg-gradient-to-br from-[#001342] via-[#0a2460] to-[#0e368a] border border-[#12307a] rounded-2xl p-6 lg:p-7 text-white overflow-hidden hover:shadow-[0_20px_50px_rgba(0,19,66,0.35)] transition-all duration-300">
+          <div className="absolute top-4 right-4 text-[10px] font-bold tracking-widest bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">
+            ★ MAIS PEDIDO
+          </div>
+          <Badge dark>PLANO 02</Badge>
+          <h3 className="mt-3 text-[24px] font-extrabold">
+            Ecossistema <span className="text-[#3ea0ff]">Pro</span>
+          </h3>
+          <p className="text-[13px] text-[#b9c7e8] mt-1 leading-relaxed">
+            Um site completo, com várias páginas, para empresas que querem mostrar mais e crescer.
+          </p>
+          <div className="mt-5 space-y-4">
+            <PlanFeature
+              icon="📚"
+              title="Até 5 páginas"
+              description="Home, Sobre, Serviços, Portfólio, Contacto, etc."
+              items={[
+                'Estrutura multipáginas para SEO',
+                'Cada serviço com a sua página dedicada',
+                'Navegação intuitiva e profissional',
+              ]}
+            />
+            <PlanFeature
+              icon="🎨"
+              title="Design personalizado e responsivo"
+              items={['Identidade visual única da sua marca', 'Adapta-se a todos os dispositivos']}
+            />
+            <PlanFeature
+              icon="🔗"
+              title="Integração com WhatsApp e redes sociais"
+              items={[
+                'Botão flutuante + links rastreáveis',
+                'Instagram, Facebook, LinkedIn integrados',
+              ]}
+            />
+            <PlanFeature
+              icon="🌐"
+              title="Domínio + Hospedagem (1 ano)"
+              items={['Domínio .co.ao ou .com incluído', 'Hospedagem premium + SSL + backups']}
+            />
+            <PlanFeature
+              icon="✉"
+              title="E-mails corporativos (até 10 contas)"
+              items={['equipa@suaempresa.co.ao', 'Acesso multi-dispositivo com sincronização']}
+            />
+            <PlanFeature
+              icon="🛡"
+              title="Suporte técnico contínuo"
+              items={[
+                'Acompanhamento após lançamento',
+                'Ajustes, atualizações e formação incluídos',
+              ]}
+            />
+          </div>
+          <div className="mt-6 inline-flex items-center gap-2.5 bg-white/10 border border-white/15 rounded-xl px-3 py-2.5 backdrop-blur">
+            <span className="w-8 h-8 rounded-lg bg-white/15 border border-white/15 grid place-items-center text-sm">
+              ▅
+            </span>
+            <div className="leading-tight">
+              <b className="text-xs">Mais páginas. Mais alcance.</b>
+              <div className="text-xs text-[#b9c7e8]">Mais oportunidades.</div>
+            </div>
+          </div>
+          <a
+            href="#contacto"
+            className="mt-4 w-full lg:w-auto inline-flex bg-[#3ea0ff] hover:bg-[#2a90f0] text-[#001342] text-sm font-extrabold px-6 py-3 rounded-full transition justify-center"
+          >
+            Escolher Pro →
+          </a>
         </div>
       </div>
     </section>
