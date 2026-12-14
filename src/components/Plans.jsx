@@ -1,187 +1,355 @@
-function Badge({ children, dark }) {
+import { motion } from 'framer-motion'
+
+function Badge({ children, variant = 'default' }) {
+  const variants = {
+    default: 'bg-[#044ac8] text-white',
+    dark: 'bg-[#2ea0ff] text-white',
+    accent: 'bg-[#f59e0b] text-white',
+    outline: 'bg-transparent text-[#044ac8] border border-[#044ac8]',
+  }
   return (
-    <span
-      className={`inline-flex items-center text-[10px] font-extrabold tracking-[0.1em] px-3 py-1.5 rounded-full ${dark ? 'bg-[#2ea0ff] text-white' : 'bg-[#044ac8] text-white'}`}
-    >
+    <span className={`inline-flex items-center text-[9px] font-extrabold tracking-[0.1em] px-2.5 py-1 rounded-full ${variants[variant]}`}>
       {children}
     </span>
   )
 }
 
-function PlanFeature({ icon, title, description, items }) {
+function PlanFeature({ icon, title, items, highlight, dark }) {
+  const iconBg = dark ? 'bg-[#044ac8]' : 'bg-[#f3f7ff]'
+  const iconColor = dark ? 'text-white' : 'text-[#044ac8]'
+  // Mesmo peso visual dos cards claros: cores sólidas, sem transparência que some no gradiente
+  const titleColor = dark ? 'text-white' : 'text-[#0b2d7a]'
+  const itemColor = dark ? 'text-white' : 'text-[#5a6a8a]'
+  const bulletColor = dark ? 'text-white' : 'text-[#044ac8]'
+  const borderColor = highlight
+    ? 'border-[#044ac8]/40'
+    : dark
+    ? 'border-white/10 hover:border-[#3ea0ff]/30'
+    : 'border-[#eef2fa] hover:border-[#044ac8]/30'
+  const bgColor = highlight
+    ? dark
+      ? 'bg-white/10'
+      : 'bg-[#f3f7ff]/50'
+    : 'bg-transparent'
+
   return (
-    <div className="bg-white/80 backdrop-blur-sm rounded-xl p-4 border border-[#e8eef7]">
-      <div className="flex items-start gap-3 mb-3">
-        <span className="w-8 h-8 rounded-lg bg-[#f3f7ff] grid place-items-center text-[#044ac8] shrink-0">
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      className={`rounded-lg p-3 border transition-all duration-200 ${borderColor} ${bgColor}`}
+    >
+      <div className="flex items-center gap-2 mb-1.5">
+        <span className={`w-6 h-6 rounded grid place-items-center shrink-0 text-lg ${iconBg} ${iconColor}`} style={{ fontFamily: 'inherit' }}>
           {icon}
         </span>
-        <div>
-          <div className="text-[12px] font-bold text-[#0b2d7a]">{title}</div>
-          {description && <div className="text-[10px] text-[#5a6a8a] mt-0.5">{description}</div>}
-        </div>
+        <div className={`text-[11px] font-bold truncate ${titleColor}`}>{title}</div>
       </div>
-      <ul className="space-y-2 text-[11px] text-[#4a5a7a]">
-        {items.map((item, i) => (
-          <li key={i} className="flex gap-2 items-start">
-            <span className="w-4 h-4 mt-0.5 shrink-0 text-[#044ac8] text-[10px]">•</span>
-            <span>{item}</span>
+      <ul className={`space-y-1 text-[10px] ${itemColor}`}>
+        {items.slice(0, 2).map((item, i) => (
+          <li key={i} className="flex gap-1.5 items-center">
+            <span className={`w-3 h-3 mt-0.5 shrink-0 ${bulletColor} text-[8px]`}>•</span>
+            <span className="truncate">{item}</span>
           </li>
         ))}
       </ul>
-    </div>
+    </motion.div>
   )
 }
+
+const plans = [
+  {
+    id: 'starter',
+    number: 'PLANO 00',
+    badgeVariant: 'outline',
+    name: 'Starter',
+    subtitle: 'Presença digital mínima',
+    price: { from: '25.000', period: '/mês' },
+    cta: 'Começar Starter',
+    ctaVariant: 'outline',
+    popular: false,
+    gradient: 'from-white to-[#fafbff]',
+    border: 'border-[#e6ecfa]',
+    textColor: 'text-[#0b2d7a]',
+    isDark: false,
+    features: [
+      { icon: '🌐', title: 'Landing Page One-Page', items: ['Até 3 secções', 'Responsivo mobile-first'] },
+      { icon: '📱', title: 'WhatsApp Integrado', items: ['Botão flutuante', 'Link direto p/ conversa'] },
+      { icon: '🌍', title: 'Domínio .co.ao (1 ano)', items: ['Registro incluído', 'DNS gerido'] },
+      { icon: '🔒', title: 'SSL + Hospedagem Básica', items: ['Let\'s Encrypt', '5 GB SSD'] },
+    ],
+    highlights: ['Freelancers e micro-negócios', 'Setup em 5 dias'],
+  },
+  {
+    id: 'essencial',
+    number: 'PLANO 01',
+    badgeVariant: 'default',
+    name: 'Essencial',
+    subtitle: 'Site completo numa página',
+    price: { from: '45.000', period: '/mês' },
+    cta: 'Escolher Essencial',
+    ctaVariant: 'primary',
+    popular: false,
+    gradient: 'from-white to-[#fafbff]',
+    border: 'border-[#e6ecfa]',
+    textColor: 'text-[#0b2d7a]',
+    isDark: false,
+    features: [
+      { icon: '🎨', title: 'Design Moderno Responsivo', items: ['Mobile, tablet, desktop', 'Visual profissional'] },
+      { icon: '📄', title: 'Apresentação Completa', items: ['Hero, Sobre, Serviços, Contacto', 'SEO on-page'] },
+      { icon: '📱', title: 'Formulário + WhatsApp', items: ['Botão flutuante', 'Validação inteligente'] },
+      { icon: '🌐', title: 'Domínio + Hospedagem (1 ano)', items: ['.co.ao ou .com', 'SSL + backups diários'] },
+    ],
+    highlights: ['Entrega em 10 dias', 'Revisões ilimitadas'],
+  },
+  {
+    id: 'pro',
+    number: 'PLANO 02',
+    badgeVariant: 'default',
+    name: 'Ecossistema Pro',
+    subtitle: 'Site multipáginas escalável',
+    price: { from: '85.000', period: '/mês' },
+    cta: 'Escolher Pro',
+    ctaVariant: 'primary',
+    popular: true,
+    gradient: 'from-white to-[#fafbff]',
+    border: 'border-[#e6ecfa]',
+    textColor: 'text-[#0b2d7a]',
+    isDark: false,
+    features: [
+      { icon: '📚', title: 'Até 10 Páginas', items: ['Multipáginas p/ SEO', 'Blog com categorias'] },
+      { icon: '🎨', title: 'Design Personalizado', items: ['Identidade única', 'Animações + dark mode'] },
+      { icon: '🔗', title: 'Integrações Avançadas', items: ['WhatsApp Business API', 'GA4, Pixel, GTM'] },
+      { icon: '🌐', title: 'Hospedagem Premium', items: ['NVMe + CDN Cloudflare', 'Staging environment'] },
+    ],
+    highlights: ['Gestor de projecto', 'Migração grátis'],
+  },
+  {
+    id: 'enterprise',
+    number: 'PLANO 03',
+    badgeVariant: 'accent',
+    name: 'Enterprise',
+    subtitle: 'Plataforma digital completa',
+    price: { from: '185.000', period: '/mês' },
+    cta: 'Falar c/ Especialista',
+    ctaVariant: 'accent',
+    popular: false,
+    gradient: 'from-white to-[#fafbff]',
+    border: 'border-[#e6ecfa]',
+    textColor: 'text-[#0b2d7a]',
+    isDark: false,
+    features: [
+      { icon: '🛒', title: 'E-commerce Nativo', items: ['Até 500 produtos', 'MB Way, Multibanco, Visa'] },
+      { icon: '👥', title: 'Área de Cliente', items: ['Login 2FA', 'Histórico + tickets'] },
+      { icon: '🔌', title: 'ERP/CRM/Automação', items: ['Primavera, Sage, Odoo', 'Zapier, Make, Webhooks'] },
+      { icon: '🌐', title: 'Infraestrutura Dedicada', items: ['VPS gerido 4 vCPU', 'SLA 99.95% 24/7'] },
+    ],
+    highlights: ['Equipa dedicada', 'Desconto 15% anual'],
+  },
+]
+
+const ctaStyles = {
+  primary: 'bg-[#0b2d7a] hover:bg-[#0a245f] text-white shadow-[0_8px_20px_rgba(4,74,200,0.25)]',
+  accent: 'bg-[#f59e0b] hover:bg-[#d97706] text-white shadow-[0_8px_20px_rgba(245,158,11,0.25)]',
+  outline: 'bg-transparent border-2 border-[#044ac8] text-[#044ac8] hover:bg-[#044ac8] hover:text-white',
+}
+
+const comparisonRows = [
+  { label: 'Páginas', values: ['1 (Landing)', '1 (One-Page)', 'Até 10', 'Ilimitadas'] },
+  { label: 'E-commerce', values: ['—', '—', '—', '✓ Completo'] },
+  { label: 'Área Cliente', values: ['—', '—', '—', '✓'] },
+  { label: 'Integrações', values: ['—', '—', 'Básicas', 'Avançadas'] },
+  { label: 'E-mails', values: ['1', '2', 'Até 20', 'Ilimitados'] },
+  { label: 'Hospedagem', values: ['Básica', 'Standard', 'Premium CDN', 'VPS Dedicado'] },
+  { label: 'Suporte', values: ['E-mail 48h', 'E-mail 24h', 'SLA + Gestor', 'CSM Dedicado'] },
+  { label: 'Setup', values: ['5 dias', '10 dias', '20 dias', '30 dias'] },
+]
 
 export default function Plans() {
   return (
     <section id="planos" className="max-w-[1160px] mx-auto px-5 mt-6">
-      <div className="text-center mb-10">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-80px' }}
+        className="text-center mb-8"
+      >
         <div className="inline-flex items-center gap-2 bg-white border border-[#d6e2ff] rounded-full pl-1 pr-3 py-1 shadow-sm text-xs font-semibold">
-          <span className="bg-[#0b2d7a] text-white text-[10px] px-2.5 py-1 rounded-full font-extrabold tracking-widest">
-            PLANOS
-          </span>
+          <span className="bg-[#0b2d7a] text-white text-[9px] px-2 py-1 rounded-full font-extrabold tracking-widest">PLANOS</span>
         </div>
-        <h2 className="mt-4 text-[28px] sm:text-[34px] lg:text-[40px] font-extrabold leading-[0.98] tracking-[-0.02em] text-[#0b2d7a]">
-          Duas soluções para cada fase do seu negócio
+        <h2 className="mt-3 text-[24px] sm:text-[30px] lg:text-[34px] font-extrabold leading-[0.98] tracking-[-0.02em] text-[#0b2d7a]">
+          Quatro soluções para cada fase do seu negócio
         </h2>
-        <p className="mt-3 text-[14px] text-[#4a5a7a] max-w-[600px] mx-auto">
-          Escolha o plano que acompanha o seu crescimento. Pode começar simples e evoluir depois.
+        <p className="mt-2 text-[13px] text-[#5a6a8a] max-w-[560px] mx-auto">
+          Do cartão de visita digital à plataforma enterprise. Escolha o plano que acompanha o seu crescimento.
         </p>
-      </div>
-      <div className="grid lg:grid-cols-2 gap-6">
-        {/* PLANO 01 - Essencial One-Page */}
-        <div className="relative bg-white border border-[#e6ecfa] rounded-2xl p-6 lg:p-7 overflow-hidden hover:shadow-[0_20px_50px_rgba(6,30,90,0.15)] transition-all duration-300">
-          <Badge>PLANO 01</Badge>
-          <h3 className="mt-3 text-[24px] font-extrabold text-[#044ac8]">Essencial One-Page</h3>
-          <p className="text-[13px] text-[#4a5a7a] mt-1 leading-relaxed">
-            Um site de uma só página onde o cliente encontra tudo sobre o seu serviço. Ideal para
-            profissionais e prestadores de serviços.
-          </p>
-          <div className="mt-5 space-y-4">
-            <PlanFeature
-              icon="🎨"
-              title="Design moderno e responsivo"
-              items={[
-                'Adapta-se ao telemóvel, tablet e computador',
-                'Visual profissional que transmite confiança',
-              ]}
-            />
-            <PlanFeature
-              icon="📄"
-              title="Apresentação do seu negócio/serviço"
-              items={[
-                'Secções: Sobre, Serviços, Contacto, WhatsApp',
-                'Conteúdo optimizado para conversão',
-              ]}
-            />
-            <PlanFeature
-              icon="📱"
-              title="Formulário de contacto / WhatsApp"
-              items={[
-                'Botão flutuante WhatsApp sempre visível',
-                'Formulário simples para captar leads',
-              ]}
-            />
-            <PlanFeature
-              icon="🌐"
-              title="Domínio + Hospedagem (1 ano)"
-              items={['Domínio .co.ao ou .com incluído', 'Hospedagem de alta velocidade + SSL']}
-            />
-            <PlanFeature
-              icon="✉"
-              title="E-mail profissional (1 conta)"
-              items={['nome@suaempresa.co.ao', 'Acesso via Gmail, Outlook, Webmail, telemóvel']}
-            />
-          </div>
-          <div className="mt-6 inline-flex items-center gap-2.5 bg-[#f3f7ff] border border-[#d6e2ff] rounded-xl px-3 py-2.5">
-            <span className="w-8 h-8 rounded-lg bg-[#044ac8] text-white grid place-items-center">
-              🚀
-            </span>
-            <div className="leading-tight">
-              <b className="text-xs text-[#0b2d7a]">Simples, profissional</b>
-              <div className="text-xs text-[#4a5a7a]">e com resultados.</div>
-            </div>
-          </div>
-          <a
-            href="#contacto"
-            className="mt-4 w-full lg:w-auto inline-flex bg-[#0b2d7a] text-white text-sm font-bold px-6 py-3 rounded-full hover:bg-[#0a245f] transition justify-center"
-          >
-            Escolher Essencial →
-          </a>
-        </div>
+      </motion.div>
 
-        {/* PLANO 02 - Ecossistema Pro */}
-        <div className="relative bg-gradient-to-br from-[#001342] via-[#0a2460] to-[#0e368a] border border-[#12307a] rounded-2xl p-6 lg:p-7 text-white overflow-hidden hover:shadow-[0_20px_50px_rgba(0,19,66,0.35)] transition-all duration-300">
-          <div className="absolute top-4 right-4 text-[10px] font-bold tracking-widest bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">
-            ★ MAIS PEDIDO
-          </div>
-          <Badge dark>PLANO 02</Badge>
-          <h3 className="mt-3 text-[24px] font-extrabold">
-            Ecossistema <span className="text-[#3ea0ff]">Pro</span>
-          </h3>
-          <p className="text-[13px] text-[#b9c7e8] mt-1 leading-relaxed">
-            Um site completo, com várias páginas, para empresas que querem mostrar mais e crescer.
-          </p>
-          <div className="mt-5 space-y-4">
-            <PlanFeature
-              icon="📚"
-              title="Até 5 páginas"
-              description="Home, Sobre, Serviços, Portfólio, Contacto, etc."
-              items={[
-                'Estrutura multipáginas para SEO',
-                'Cada serviço com a sua página dedicada',
-                'Navegação intuitiva e profissional',
-              ]}
-            />
-            <PlanFeature
-              icon="🎨"
-              title="Design personalizado e responsivo"
-              items={['Identidade visual única da sua marca', 'Adapta-se a todos os dispositivos']}
-            />
-            <PlanFeature
-              icon="🔗"
-              title="Integração com WhatsApp e redes sociais"
-              items={[
-                'Botão flutuante + links rastreáveis',
-                'Instagram, Facebook, LinkedIn integrados',
-              ]}
-            />
-            <PlanFeature
-              icon="🌐"
-              title="Domínio + Hospedagem (1 ano)"
-              items={['Domínio .co.ao ou .com incluído', 'Hospedagem premium + SSL + backups']}
-            />
-            <PlanFeature
-              icon="✉"
-              title="E-mails corporativos (até 10 contas)"
-              items={['equipa@suaempresa.co.ao', 'Acesso multi-dispositivo com sincronização']}
-            />
-            <PlanFeature
-              icon="🛡"
-              title="Suporte técnico contínuo"
-              items={[
-                'Acompanhamento após lançamento',
-                'Ajustes, atualizações e formação incluídos',
-              ]}
-            />
-          </div>
-          <div className="mt-6 inline-flex items-center gap-2.5 bg-white/10 border border-white/15 rounded-xl px-3 py-2.5 backdrop-blur">
-            <span className="w-8 h-8 rounded-lg bg-white/15 border border-white/15 grid place-items-center text-sm">
-              ▅
-            </span>
-            <div className="leading-tight">
-              <b className="text-xs">Mais páginas. Mais alcance.</b>
-              <div className="text-xs text-[#b9c7e8]">Mais oportunidades.</div>
-            </div>
-          </div>
-          <a
-            href="#contacto"
-            className="mt-4 w-full lg:w-auto inline-flex bg-[#3ea0ff] hover:bg-[#2a90f0] text-[#001342] text-sm font-extrabold px-6 py-3 rounded-full transition justify-center"
-          >
-            Escolher Pro →
-          </a>
-        </div>
+      {/* Comparison table (desktop) */}
+      <div className="hidden lg:block overflow-x-auto mb-6 rounded-lg border border-[#e6ecfa] bg-white">
+        <table className="w-full text-[11px]">
+          <thead>
+            <tr className="bg-[#f7f9ff] border-b border-[#e6ecfa]">
+              <th className="px-3 py-2 text-left font-semibold text-[#0b2d7a]">Funcionalidade</th>
+              {plans.map((plan) => (
+                <th key={plan.id} className={`px-3 py-2 text-center font-bold ${plan.textColor}`}>
+                  {plan.name}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {comparisonRows.map((row, i) => (
+              <tr key={row.label} className={i % 2 === 0 ? 'bg-white' : 'bg-[#fafbff]'} >
+                <td className="px-3 py-2 font-medium text-[#0b2d7a] border-r border-[#e6ecfa] whitespace-nowrap">{row.label}</td>
+                {row.values.map((val, j) => (
+                  <td key={j} className={`px-3 py-2 text-center ${plans[j].textColor} ${j === 2 ? 'font-semibold' : ''}`}>
+                    {val}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
+
+      {/* Cards Grid */}
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {plans.map((plan, index) => {
+          const isPopular = plan.popular
+          const cardGradient = isPopular ? 'from-[#044ac8] via-[#0b2d7a] to-[#044ac8]' : plan.gradient
+          const cardBorder = isPopular ? 'border-[#044ac8]' : plan.border
+          const cardShadow = isPopular ? 'hover:shadow-[0_20px_50px_rgba(4,74,200,0.25)] shadow-[0_8px_24px_rgba(4,74,200,0.15)]' : 'hover:shadow-[0_16px_40px_rgba(6,30,90,0.1)]'
+          const cardScale = isPopular ? 'hover:scale-[1.02]' : ''
+          const topBar = isPopular ? 'h-1.5 bg-gradient-to-r from-[#3ea0ff] via-[#044ac8] to-[#3ea0ff]' : 'h-0.5 bg-gradient-to-r from-[#044ac8] to-[#3ea0ff] opacity-60'
+          const badgeBg = isPopular ? 'bg-white text-[#044ac8]' : 'bg-[#044ac8] text-white'
+          const badgeShadow = isPopular ? 'shadow-[0_2px_8px_rgba(255,255,255,0.3)]' : 'shadow-[0_2px_8px_rgba(4,74,200,0.3)]'
+
+          return (
+            <motion.article
+              key={plan.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ delay: index * 0.08, duration: 0.4 }}
+              className={`relative rounded-xl p-4 lg:p-5 overflow-hidden transition-all duration-300 ${cardScale} ${cardShadow} ${cardGradient} ${cardBorder} ${plan.textColor}`}
+            >
+              {isPopular && (
+                <motion.div
+                  initial={{ scale: 0.8, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ delay: 0.2 + index * 0.08, type: 'spring', damping: 18 }}
+                  className={`absolute top-3 right-3 text-[8px] font-bold tracking-widest px-2 py-0.5 rounded-full ${badgeBg} ${badgeShadow}`}
+                >
+                  ⭐ MAIS ESCOLHIDO
+                </motion.div>
+              )}
+
+              <div className={`absolute top-0 left-0 right-0 ${topBar}`} />
+
+            <Badge variant={plan.badgeVariant}>{plan.number}</Badge>
+            <h3 className="mt-2 text-[18px] font-extrabold">{plan.name}</h3>
+            <p className={`mt-0.5 text-[10px] font-medium ${plan.isDark ? 'text-white' : 'text-[#5a6a8a]'}`}>{plan.subtitle}</p>
+
+            <div className="mt-4 space-y-2">
+              {plan.features.map((feature, i) => (
+                <PlanFeature
+                  key={feature.title}
+                  {...feature}
+                  highlight={plan.popular && i === 0}
+                  dark={plan.isDark}
+                />
+              ))}
+            </div>
+
+            <div className="mt-3 space-y-1.5">
+              {plan.highlights.map((h, i) => (
+                <motion.div
+                  key={h}
+                  initial={{ opacity: 0, x: -8 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.15 + i * 0.04 }}
+                  className={`flex items-center gap-1.5 text-[10px] ${plan.isDark ? 'text-white' : 'text-[#5a6a8a]'}`}
+                >
+                  <span className="w-3 h-3 shrink-0 flex-shrink-0">
+                    <svg className={`w-3 h-3 ${plan.isDark ? 'text-[#3ea0ff]' : 'text-[#1f9d55]'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <span className={`${plan.isDark ? 'text-white' : 'text-[#5a6a8a]'} font-medium`}>{h}</span>
+                </motion.div>
+              ))}
+            </div>
+
+            <motion.button
+              onClick={() => {
+                window.location.hash = `contacto?plano=${plan.id}`
+                setTimeout(() => {
+                  const section = document.getElementById('contacto')
+                  if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }, 50)
+              }}
+              whileHover={{ scale: 1.01 }}
+              whileTap={{ scale: 0.98 }}
+              className={`mt-4 w-full lg:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full font-extrabold text-[12px] transition-all duration-200 ${ctaStyles[plan.ctaVariant]}`}
+            >
+              {plan.cta}
+              <span className="bg-white/20 rounded-full w-4 h-4 grid place-items-center text-[10px]">→</span>
+            </motion.button>
+          </motion.article>
+        )
+        })}
+      </div>
+
+      {/* Mobile comparison (accordion) */}
+      <div className="lg:hidden mt-6">
+        <details className="bg-white border border-[#e6ecfa] rounded-lg overflow-hidden">
+          <summary className="px-4 py-3 bg-[#f7f9ff] cursor-pointer flex items-center justify-between font-semibold text-[13px] text-[#0b2d7a]">
+            Ver tabela comparativa
+            <svg className="w-4 h-4 text-[#044ac8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <div className="overflow-x-auto p-3">
+            <table className="w-full text-[10px]">
+              <thead>
+                <tr className="border-b border-[#e6ecfa]">
+                  <th className="px-2 py-1.5 text-left font-semibold text-[#0b2d7a]">Funcionalidade</th>
+                  {plans.map((plan) => (
+                    <th key={plan.id} className={`px-2 py-1.5 text-center font-bold ${plan.textColor}`}>
+                      {plan.name}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonRows.map((row, i) => (
+                  <tr key={row.label} className={i % 2 === 0 ? 'bg-white' : 'bg-[#fafbff]'} >
+                    <td className="px-2 py-1.5 font-medium text-[#0b2d7a] border-r border-[#e6ecfa] whitespace-nowrap">{row.label}</td>
+                    {row.values.map((val, j) => (
+                      <td key={j} className={`px-2 py-1.5 text-center ${plans[j].textColor} ${j === 2 ? 'font-semibold' : ''}`}>
+                        {val}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <motion.p
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: '-40px' }}
+        className="mt-6 text-center text-[12px] text-[#6b7a9a]"
+      >
+        Todos incluem: domínio .co.ao/.com (1 ano), SSL, hospedagem, e-mails, suporte e formação.
+        <br />
+        <a href="#contacto" className="text-[#044ac8] hover:underline font-medium">Precisa à medida?</a> Falamos sem compromisso.
+      </motion.p>
     </section>
   )
 }

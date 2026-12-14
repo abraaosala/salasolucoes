@@ -3,40 +3,48 @@ export default function Faq() {
   const [open, setOpen] = useState(-1)
   const items = [
     {
-      q: 'Preciso de saber tecnologia para contratar?',
-      a: 'Não. Explicamos tudo em linguagem simples, sem termos complicados. Nós tratamos da parte técnica por si.',
+      q: 'Qual a diferença entre os 4 planos?',
+      a: 'Starter: Landing Page one-page básica. Essencial: Site one-page completo com SEO. Ecossistema Pro: Site multipáginas (até 10), blog, design personalizado, integrações avançadas, hospedagem premium. Enterprise: E-commerce nativo, área de cliente, ERP/CRM, infraestrutura dedicada com SLA 99.95%.',
     },
     {
-      q: 'Posso começar com um projecto pequeno?',
-      a: 'Sim. Pode começar com um site simples (Plano Essencial One-Page) e crescer depois para o Ecossistema Pro quando precisar.',
+      q: 'Posso começar num plano menor e subir depois?',
+      a: 'Sim. Pode começar no Starter ou Essencial e migrar para Pro ou Enterprise quando o negócio crescer. Migração gratuita e sem perda de dados ou SEO.',
     },
     {
-      q: 'Quanto tempo para ficar online?',
-      a: 'One-Page em até 7 dias e Pro em até 14 dias após briefing e conteúdos. Primeira prévia em 48h.',
+      q: 'Quanto tempo demora a entrega?',
+      a: 'Starter: 5 dias. Essencial: 7 dias. Pro: 14 dias. Enterprise: 30-45 dias (projeto custom). Primeira prévia em 48h para todos os planos.',
     },
     {
-      q: 'O domínio e hospedagem estão inclusos?',
-      a: 'Sim — 1 ano de domínio (.co.ao/.com) + hospedagem de alta velocidade + SSL já inclusos em ambos os planos.',
+      q: 'O que está incluído no preço mensal?',
+      a: 'Domínio (.co.ao/.com) por 1 ano, hospedagem NVMe + CDN Cloudflare, SSL, backups diários, atualizações de segurança, suporte por email/WhatsApp. Pro e Enterprise incluem gestor de projecto dedicado.',
     },
     {
-      q: 'Consigo editar o site depois?',
-      a: 'Sim. Entregamos com CMS simples e damos formação rápida. Suporte contínuo incluído no plano Pro.',
+      q: 'Preciso de conhecimentos técnicos para gerir o site?',
+      a: 'Não. Entregamos com CMS intuitivo (WordPress ou headless) e damos formação de 1h incluída. No Pro/Enterprise, a equipa trata de tudo: conteúdo, atualizações, backups.',
     },
     {
-      q: 'Fazem integração com WhatsApp e redes sociais?',
-      a: 'Sim — botão flutuante, links rastreáveis e integração com Instagram/Facebook/LinkedIn.',
+      q: 'Como funciona o formulário de orçamento?',
+      a: 'Preenche o formulário na secção "Pedir Orçamento", escolhe o plano pretendido e envia. Recebe resposta em até 2h úteis com proposta detalhada, timeline e próximos passos. Sem compromisso.',
     },
     {
-      q: 'O que inclui o suporte técnico?',
-      a: 'No plano Pro: acompanhamento após lançamento, ajustes, atualizações de segurança, backups e formação da equipa.',
+      q: 'Fazem integração com WhatsApp, ERP, CRM?',
+      a: 'Sim. Todos os planos têm botão WhatsApp flutuante. Pro: WhatsApp Business API, GA4, Pixel, GTM. Enterprise: ERP (Primavera, Sage, Odoo), CRM, automações via Zapier/Make/webhooks.',
     },
     {
-      q: 'Como peço um orçamento?',
-      a: 'Ligue ou envie mensagem para 936 356 778, ou escreva para geral@salasolucoes.com. Resposta em até 2 horas úteis.',
+      q: 'E se não gostar do design? Quantas revisões?',
+      a: 'Starter/Essencial: 2 revisões de design. Pro: revisões ilimitadas até aprovação. Enterprise: design system co-criado com a sua equipa. Primeira prévia em 48h para validar direção.',
+    },
+    {
+      q: 'Há fidelização ou posso cancelar a qualquer momento?',
+      a: 'Sem fidelização. Cancelamento flexível a qualquer momento, sem multas. O domínio fica seu. Desconto de 15% no pagamento anual (Enterprise).',
+    },
+    {
+      q: 'Que suporte técnico está incluído?',
+      a: 'Starter/Essencial: email + WhatsApp (horário comercial). Pro: gestor dedicado, SLA 4h, ajustes mensais, formação equipa. Enterprise: equipa dedicada 24/7, SLA 1h, monitoramento proativo.',
     },
   ]
   return (
-    <section id="faq" className="max-w-[700px] mx-auto px-5 mt-8">
+    <section id="faq" className="max-w-[800px] mx-auto px-5 mt-8">
       <div className="text-center mb-8">
         <div className="inline-flex items-center gap-2 bg-white border border-[#d6e2ff] rounded-full pl-1 pr-3 py-1 shadow-sm text-xs font-semibold mx-auto">
           <span className="bg-[#0b2d7a] text-white text-[10px] px-2.5 py-1 rounded-full font-extrabold tracking-widest">
