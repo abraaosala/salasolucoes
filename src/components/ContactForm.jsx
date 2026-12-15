@@ -6,18 +6,18 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useToast } from '../lib/toast.jsx'
 import { submitQuoteRequest } from '../lib/api.js'
 
-const phoneRegex = /^\+?\(?[0-9]{1,4}\)?[-\s.]?\(?[0-9]{1,3}\)?[-\s.]?[0-9]{4,6}$/
+const phoneRegex = /^[\d\s\-\+\(\)]{7,}$/
 
 const schema = z.object({
-  nome: z.string().min(2, 'Nome deve ter pelo menos 2 caracteres').max(100),
-  email: z.string().email('E-mail inválido'),
-  telefone: z.string().regex(phoneRegex, 'Telefone inválido. Ex: +244 9XX XXX XXX'),
-  empresa: z.string().max(100).optional().or(z.literal('')),
+  nome: z.string({ error: 'Nome é obrigatório' }).min(2, 'Nome deve ter pelo menos 2 caracteres').max(100),
+  email: z.string({ error: 'E-mail é obrigatório' }).email('E-mail inválido'),
+  telefone: z.string({ error: 'Telefone é obrigatório' }).regex(phoneRegex, 'Telefone inválido. Ex: +244 9XX XXX XXX'),
+  empresa: z.string().max(100).optional().or(z.literal('')).default(''),
   plano: z.enum(['starter', 'essencial', 'pro', 'enterprise', 'personalizado'], {
-    errorMap: () => ({ message: 'Selecione um plano' }),
+    error: () => ({ message: 'Selecione um plano' }),
   }),
-  mensagem: z.string().min(20, 'Descreva o projecto com pelo menos 20 caracteres').max(2000),
-  consent: z.literal(true, { errorMap: () => ({ message: 'Deve aceitar a política de privacidade' }) }),
+  mensagem: z.string({ error: 'Mensagem é obrigatória' }).min(20, 'Descreva o projecto com pelo menos 20 caracteres').max(2000),
+  consent: z.literal(true, { error: () => ({ message: 'Deve aceitar a política de privacidade' }) }),
 })
 
 const planoOptions = [
@@ -47,7 +47,7 @@ export default function ContactForm({ className = '', prefill = {} }) {
     handleSubmit,
     watch,
     setValue,
-    formState: { errors, isSubmitting, isValid, dirtyFields },
+    formState: { errors, isSubmitting, dirtyFields },
     reset,
   } = useForm({
     resolver: zodResolver(schema),
@@ -61,8 +61,12 @@ export default function ContactForm({ className = '', prefill = {} }) {
       consent: false,
       ...prefill,
     },
-    mode: 'onChange',
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
   })
+
+  // Validação tratada pelo react-hook-form + zod no submit
+  const watchedPlano = watch('plano')
 
   // Ler plano da URL (#contacto?plano=pro) - depois do useForm
   useEffect(() => {
@@ -99,6 +103,16 @@ export default function ContactForm({ className = '', prefill = {} }) {
     }
   }, [status])
 
+  const onInvalid = (formErrors) => {
+    const first = Object.values(formErrors)[0]
+    toast({
+      title: 'Verifique os campos',
+      description: first?.message || 'Preencha todos os campos obrigatórios correctamente.',
+      variant: 'error',
+      duration: 5000,
+    })
+  }
+
   const onSubmit = async (data) => {
     setStatus('submitting')
     try {
@@ -122,13 +136,13 @@ export default function ContactForm({ className = '', prefill = {} }) {
     }
   }
 
-  const plano = watch('plano')
+  const plano = watchedPlano
   const showEmpresa = ['pro', 'enterprise', 'personalizado'].includes(plano)
 
   return (
     <motion.form
       ref={formRef}
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit, onInvalid)}
       className={`bg-white/95 backdrop-blur-xl rounded-2xl border border-[#e8eef7] shadow-[0_20px_50px_rgba(6,30,90,0.08)] p-5 md:p-7 w-full max-w-lg mx-auto ${className}`}
       noValidate
       initial="hidden"
@@ -193,6 +207,7 @@ export default function ContactForm({ className = '', prefill = {} }) {
             const error = errors[field.name]
             const isDirty = dirtyFields[field.name]
             const showError = error && (isDirty || status === 'submitting')
+            const { ref: registerRef, ...registerProps } = register(field.name)
 
             return (
               <motion.div
@@ -213,7 +228,7 @@ export default function ContactForm({ className = '', prefill = {} }) {
                 </label>
                 <div className="relative">
                   <input
-                    {...register(field.name)}
+                    {...registerProps}
                     id={field.name}
                     name={field.name}
                     type={field.type}
@@ -221,10 +236,14 @@ export default function ContactForm({ className = '', prefill = {} }) {
                     autoComplete={field.autoComplete}
                     disabled={isSubmitting || status === 'success'}
                     ref={(el) => {
+                      registerRef(el)
                       if (showError && !firstErrorRef.current) firstErrorRef.current = el
                     }}
                     onFocus={() => setFocusedField(field.name)}
-                    onBlur={() => setFocusedField(null)}
+                    onBlur={(e) => {
+                      registerProps.onBlur?.(e)
+                      setFocusedField(null)
+                    }}
                     className={`w-full bg-[#f7f9ff] border rounded-full px-4 py-3 text-sm outline-none transition-all duration-200 ${
                       showError
                         ? 'border-[#ef4444] focus:border-[#ef4444] focus:ring-2 focus:ring-[#ef4444]/20 bg-[#fef2f2]'
@@ -274,7 +293,7 @@ export default function ContactForm({ className = '', prefill = {} }) {
                 whileTap={{ scale: 0.99 }}
                 className={`relative group p-4 rounded-xl border-2 transition-all duration-200 text-left ${
                   plano === opt.value
-                    ? 'border-[#044ac8] bg-[#f3f7ff] shadow-[0_8px_24px_rgba(4,74,200,0.12)]'
+                    ? 'border-[#044ac8] bg-[#eef4ff] shadow-[0_8px_24px_rgba(4,74,200,0.18)] ring-1 ring-[#044ac8]/30'
                     : 'border-[#e6ecfa] hover:border-[#044ac8]/50 hover:bg-[#fafbff]'
                 }`}
                 role="radio"
@@ -287,20 +306,34 @@ export default function ContactForm({ className = '', prefill = {} }) {
                   }
                 }}
               >
-                <div className="absolute -top-2 -right-2 w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${
-                  plano === opt.value
-                    ? 'bg-[#044ac8] border-[#044ac8]'
-                    : 'border-[#d6e2ff] bg-white group-hover:border-[#044ac8]/50'
-                }">
-                  {plano === opt.value && (
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      className="w-2.5 h-2.5 rounded-full bg-white"
-                    />
+                <motion.div
+                  animate={{ scale: plano === opt.value ? 1 : 0.9 }}
+                  className={`absolute -top-2.5 -right-2.5 w-6 h-6 rounded-full border-2 flex items-center justify-center shadow-sm transition-colors ${
+                    plano === opt.value
+                      ? 'bg-[#044ac8] border-[#044ac8]'
+                      : 'border-[#c9d6f5] bg-white group-hover:border-[#044ac8]/60'
+                  }`}
+                >
+                  {plano === opt.value ? (
+                    <motion.svg
+                      initial={{ scale: 0, rotate: -90 }}
+                      animate={{ scale: 1, rotate: 0 }}
+                      transition={{ type: 'spring', stiffness: 400, damping: 18 }}
+                      className="w-3.5 h-3.5 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={3.5}
+                      viewBox="0 0 24 24"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </motion.svg>
+                  ) : (
+                    <span className="w-2 h-2 rounded-full bg-[#c9d6f5]" />
                   )}
+                </motion.div>
+                <div className={`font-semibold text-sm transition-colors ${plano === opt.value ? 'text-[#044ac8]' : 'text-[#0b2d7a]'}`}>
+                  {opt.label}
                 </div>
-                <div className="font-semibold text-[#0b2d7a] text-sm">{opt.label}</div>
                 <div className="mt-1 text-xs text-[#5a6a8a]">{opt.description}</div>
               </motion.button>
             ))}
@@ -407,11 +440,11 @@ export default function ContactForm({ className = '', prefill = {} }) {
         {/* Submit button */}
         <motion.button
           type="submit"
-          disabled={isSubmitting || status === 'success' || !isValid}
+          disabled={isSubmitting || status === 'success'}
           whileHover={{ scale: 1.01 }}
           whileTap={{ scale: 0.98 }}
           className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-extrabold text-sm transition-all duration-200 ${
-            isSubmitting || status === 'success' || !isValid
+            isSubmitting || status === 'success'
               ? 'bg-[#044ac8]/60 cursor-not-allowed'
               : 'bg-[#044ac8] hover:bg-[#033bb0] shadow-[0_12px_28px_rgba(4,74,200,0.28)]'
           }`}
