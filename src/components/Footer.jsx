@@ -1,4 +1,44 @@
+import { useState } from 'react'
+import { useToast } from '../lib/toast.jsx'
+import { subscribeNewsletter } from '../lib/api.js'
+
 export default function Footer() {
+  const { toast } = useToast()
+  const [submitting, setSubmitting] = useState(false)
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    const form = e.target
+    const emailInput = form.querySelector('input[type="email"]')
+    const email = emailInput.value.trim()
+    if (!email) return
+
+    setSubmitting(true)
+    const button = form.querySelector('button')
+    const originalContent = button.innerHTML
+
+    try {
+      await subscribeNewsletter(email)
+      toast({
+        title: 'Inscrito com sucesso!',
+        description: 'Obrigado por subscrever a nossa newsletter.',
+        variant: 'success',
+        duration: 4000,
+      })
+      form.reset()
+    } catch (error) {
+      toast({
+        title: 'Erro ao subscrever',
+        description: error.message || 'Tente novamente mais tarde.',
+        variant: 'error',
+        duration: 4000,
+      })
+    } finally {
+      setSubmitting(false)
+      button.innerHTML = originalContent
+    }
+  }
+
   return (
     <footer className="mt-0 bg-[#0b2d7a] text-white relative overflow-hidden">
       <div
@@ -111,26 +151,27 @@ export default function Footer() {
             </div>
             <div className="mt-1 text-sm font-bold leading-tight">Receba dicas de tecnologia</div>
             <div className="text-xs text-[#4a5a7a] mt-1">1 e-mail por mês. Sem spam.</div>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault()
-                const f = e.target
-                f.reset()
-                const b = f.querySelector('button')
-                const t = b.textContent
-                b.textContent = '✓ Inscrito!'
-                setTimeout(() => (b.textContent = t), 2000)
-              }}
-              className="mt-3 flex gap-2"
-            >
+            <form onSubmit={handleSubmit} className="mt-3 flex gap-2">
               <input
                 required
                 type="email"
                 placeholder="Seu e-mail"
-                className="flex-1 min-w-0 bg-[#f7f9ff] border border-[#e6ecfa] rounded-full px-3.5 py-2.5 text-sm outline-none focus:border-[#044ac8] placeholder:text-[#6b7a9a]"
+                disabled={submitting}
+                className="flex-1 min-w-0 bg-[#f7f9ff] border border-[#e6ecfa] rounded-full px-3.5 py-2.5 text-sm outline-none focus:border-[#044ac8] placeholder:text-[#6b7a9a] disabled:opacity-50"
               />
-              <button className="bg-[#044ac8] hover:bg-[#033bb0] text-white font-bold text-sm px-5 py-2.5 rounded-full transition shrink-0">
-                →
+              <button
+                type="submit"
+                disabled={submitting}
+                className="bg-[#044ac8] hover:bg-[#033bb0] text-white font-bold text-sm px-5 py-2.5 rounded-full transition shrink-0 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-1.5"
+              >
+                {submitting ? (
+                  <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                  </svg>
+                ) : (
+                  '→'
+                )}
               </button>
             </form>
           </div>
